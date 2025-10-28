@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "author": "Amrit Raj Biswal",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -40,
+      "left": -110,
+      "attrs": { "temperature": "25", "humidity": "40" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -111.2,
+      "left": -26.58,
+      "attrs": {}
+    },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 69.9, "left": 199, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 230, "left": -150, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": 260, "left": -80, "attrs": { "value": "10k" } },
+    { "type": "wokwi-led", "id": "led1", "top": -30, "left": 150, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led2", "top": -30, "left": 220, "attrs": { "color": "green" } }
+  ],
+  "connections": [
+    [ "dht1:VCC", "esp:3V3", "red", [ "h-5" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "h-5" ] ],
+    [ "dht1:SDA", "esp:33", "green", [ "h-5" ] ],
+    [ "pir1:VCC", "esp:5V", "red", [ "h-5" ] ],
+    [ "pir1:GND", "esp:GND.2", "black", [ "h-5" ] ],
+    [ "pir1:OUT", "esp:32", "green", [ "h-5" ] ],
+    [ "gas1:VCC", "esp:5V", "red", [ "h-5" ] ],
+    [ "gas1:GND", "esp:GND.1", "black", [ "h-5" ] ],
+    [ "gas1:AO", "esp:34", "orange", [ "h-5" ] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h-5" ] ],
+    [ "ldr1:GND", "r1:1", "black", [ "h-5" ] ],
+    [ "r1:2", "esp:GND.1", "black", [ "h-5" ] ],
+    [ "ldr1:OUT", "esp:35", "yellow", [ "h-5" ] ],
+    [ "led1:A", "esp:23", "blue", [ "h-5" ] ],
+    [ "led1:C", "esp:GND.2", "black", [ "h-5" ] ],
+    [ "led2:A", "esp:22", "blue", [ "h-5" ] ],
+    [ "led2:C", "esp:GND.2", "black", [ "h-5" ] ]
+  ],
+  "dependencies": {}
+}
