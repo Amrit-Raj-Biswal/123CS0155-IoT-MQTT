@@ -18,10 +18,10 @@ It also controls **LEDs** based on sensor values or MQTT commands, simulating an
 ## Hardware Components
 | Component | Description | ESP32 Pin |
 |------------|--------------|-----------|
+| LDR + 10kΩ Resistor | Light Detection | GPIO 35 |
+| MQ-2 Gas Sensor | Gas Detection (Analog Output) | GPIO 34 |
 | DHT22 | Temperature & Humidity Sensor | GPIO 33 |
 | PIR Sensor | Motion Detector | GPIO 32 |
-| MQ-2 Gas Sensor | Gas Detection (Analog Output) | GPIO 34 |
-| LDR + 10kΩ Resistor | Light Detection | GPIO 35 |
 | LED1 (Red) | Status Indicator | GPIO 23 |
 | LED2 (Green) | Status Indicator | GPIO 22 |
 
@@ -44,18 +44,28 @@ It also controls **LEDs** based on sensor values or MQTT commands, simulating an
 ### 1. Subscribe Commands
 
 #### All topics
-`mosquitto_sub -h test.mosquitto.org -t "mqtt-demo/#"`
+`
+mosquitto_sub -h test.mosquitto.org -t "mqtt-demo/#"
+`
 
 ### 2. Publish Commands
 
 #### Turn LED1 (RED LED) ON
-`mosquitto_pub -h test.mosquitto.org -t "mqtt-demo/led1" -m "on"`
+`
+mosquitto_pub -h test.mosquitto.org -t "mqtt-demo/led1" -m "on"
+`
 
 #### Turn LED1 (RED LED) OFF
-`mosquitto_pub -h test.mosquitto.org -t "mqtt-demo/led1" -m "off"`
+`
+mosquitto_pub -h test.mosquitto.org -t "mqtt-demo/led1" -m "off"
+`
 
 #### Turn LED2 (GREEN LED) ON
-`mosquitto_pub -h test.mosquitto.org -t "mqtt-demo/led2" -m "on"`
+`
+mosquitto_pub -h test.mosquitto.org -t "mqtt-demo/led2" -m "on"
+`
 
 #### Turn LED2 (GREEN LED) OFF
-`mosquitto_pub -h test.mosquitto.org -t "mqtt-demo/led2" -m "off"`
+`
+mosquitto_pub -h test.mosquitto.org -t "mqtt-demo/led2" -m "off"
+`
